@@ -1,0 +1,1115 @@
+.silvertrail-status {
+	--silvertrail-indent: 76px;
+
+	margin: 20px 0 16px;
+	overflow: hidden;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	background: #fff;
+
+	h2 {
+		margin: 0;
+		font-size: 16px;
+		line-height: 1.4;
+	}
+
+	p {
+		margin: 4px 0 0;
+		font-size: 14px;
+	}
+}
+
+.silvertrail-status__main {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 16px;
+	align-items: start;
+	padding: 20px 24px;
+
+	form {
+		margin: 2px 0 0;
+	}
+}
+
+.silvertrail-status__todo {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 16px 24px 18px var(--silvertrail-indent);
+	border-top: 1px solid #f0f0f1;
+	font-size: 14px;
+	list-style: none;
+
+	li {
+		margin: 0;
+		text-indent: -16px;
+		padding-left: 16px;
+	}
+
+	a {
+		margin-left: 4px;
+		white-space: nowrap;
+	}
+}
+
+.silvertrail-status__item::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 8px;
+	border-radius: 50%;
+	background: #dba617;
+	vertical-align: 1px;
+}
+
+.silvertrail-status__item--error::before {
+	background: #d63638;
+}
+
+.silvertrail-license {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 20px;
+	margin: 0 0 16px;
+	padding: 14px 52px 14px 20px;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	background: color-mix(in srgb, var(--wp-admin-theme-color) 6%, #fff);
+
+	p {
+		flex: 1 1 24rem;
+		margin: 0;
+		font-size: 14px;
+	}
+
+	.notice-dismiss {
+		top: 50%;
+		right: 12px;
+		transform: translateY(-50%);
+	}
+}
+
+.silvertrail-in-code {
+	float: right;
+	margin: 0;
+	padding: 6px 0;
+	color: #646970;
+}
+
+@media screen and (max-width: 782px) {
+	.silvertrail-in-code {
+		display: none;
+	}
+}
+
+.silvertrail-chip {
+	display: inline-block;
+	margin-left: 4px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--wp-admin-theme-color) 12%, #fff);
+	color: color-mix(in srgb, var(--wp-admin-theme-color) 75%, #000);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.5;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+.silvertrail-chip--locked {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding-inline-start: 6px;
+
+	.dashicons {
+		width: 14px;
+		height: 14px;
+		font-size: 14px;
+	}
+}
+
+.form-table th .silvertrail-chip {
+	display: flex;
+	width: fit-content;
+	margin: 6px 0 0;
+}
+
+.form-table label:has(> input:disabled) {
+	color: #646970;
+	cursor: not-allowed;
+}
+
+@media screen and (max-width: 600px) {
+	.silvertrail-status {
+		--silvertrail-indent: 24px;
+	}
+}
+
+.silvertrail-switch {
+	position: relative;
+	width: 36px;
+	height: 20px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid #1e1e1e;
+	border-radius: 10px;
+	background: #fff;
+	cursor: pointer;
+
+	&::after {
+		content: "";
+		position: absolute;
+		top: 3px;
+		left: 3px;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: #1e1e1e;
+		transition: transform 0.1s ease;
+	}
+
+	&[aria-pressed="true"] {
+		border-color: var(--wp-admin-theme-color);
+		background: var(--wp-admin-theme-color);
+
+		&::after {
+			background: #fff;
+			transform: translateX(16px);
+		}
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp-admin-theme-color);
+		outline-offset: 2px;
+	}
+
+	&:disabled {
+		cursor: default;
+		opacity: 0.5;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.silvertrail-switch::after {
+		transition: none;
+	}
+}
+
+.silvertrail-section.card {
+	max-width: none;
+	scroll-margin-top: 56px;
+	margin-top: 16px;
+	padding: 4px 24px 12px;
+
+	> h2 {
+		margin: 16px 0 8px;
+	}
+
+	> .form-table:last-child {
+		margin-bottom: 0;
+	}
+
+	.submit {
+		margin: 0;
+		padding: 8px 0 12px;
+	}
+
+	.notice {
+		margin: 12px 0;
+	}
+
+}
+
+.silvertrail-docs-link {
+	position: absolute;
+	top: 21px;
+	inset-inline-end: 24px;
+	display: inline-flex;
+	align-items: baseline;
+	gap: 4px;
+	color: var(--wp-admin-theme-color);
+	font-weight: 500;
+	text-decoration: none;
+
+	&:hover,
+	&:active {
+		color: var(--wp-admin-theme-color-darker-20, var(--wp-admin-theme-color));
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+}
+
+.silvertrail-docs-link__icon {
+	font-size: 12px;
+	line-height: 1;
+}
+
+.silvertrail-section.card > h2:has(+ .silvertrail-docs-link) {
+	padding-inline-end: 120px;
+}
+
+.silvertrail-section--highlighted {
+	box-shadow: 0 0 0 2px var(--wp-admin-theme-color);
+}
+
+@media screen and (min-width: 783px) {
+	.form-table.silvertrail-facts :is(th, td) {
+		padding-block: 8px;
+	}
+
+	/* Lines buttons up with the form-table column: th is 200px plus 10px padding, td adds 10px. */
+	.silvertrail-section.card .form-table + .submit {
+		padding-left: 220px;
+	}
+
+	.silvertrail-list th:first-child {
+		width: 45%;
+	}
+
+	.silvertrail-list td:first-child {
+		white-space: nowrap;
+	}
+
+	.silvertrail-list td:first-child > .description {
+		white-space: normal;
+	}
+}
+
+.silvertrail-list {
+	width: 100%;
+	margin: 12px 0 4px;
+	border-collapse: collapse;
+
+	th {
+		padding: 0 12px 8px;
+		border-bottom: 1px solid #dcdcde;
+		color: #646970;
+		font-size: 11px;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		text-align: start;
+		text-transform: uppercase;
+	}
+
+	td {
+		padding: 14px 12px;
+		border-bottom: 1px solid #f0f0f1;
+		vertical-align: middle;
+	}
+
+	label {
+		cursor: pointer;
+	}
+
+	label:has(:disabled) {
+		cursor: not-allowed;
+	}
+
+	.silvertrail-list__hosts {
+		line-height: 2;
+	}
+
+	tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	tbody tr:hover {
+		background: #f6f7f7;
+	}
+
+	td > .description {
+		margin: 4px 0 0;
+	}
+
+	td > label ~ .description {
+		margin-inline-start: 24px;
+	}
+
+	input[type="text"] {
+		width: 100%;
+		max-width: 16rem;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.silvertrail-list {
+		thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		tr,
+		td {
+			display: block;
+		}
+
+		tr {
+			padding: 8px 0;
+			border-top: 1px solid #f0f0f1;
+		}
+
+		tbody tr:first-child {
+			border-top: 0;
+		}
+
+		td,
+		tbody tr:last-child td {
+			padding: 4px 12px;
+			border: 0;
+		}
+
+		input[type="text"] {
+			max-width: none;
+		}
+	}
+}
+
+.silvertrail-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+	gap: 12px;
+	max-width: 35rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.silvertrail-suboption {
+	display: none;
+	margin: 16px 0 0;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-bottom: 4px;
+		font-weight: 600;
+	}
+
+	label {
+		padding-right: 16px;
+	}
+}
+
+.silvertrail-cards:has([value="bar"]:checked) + .silvertrail-suboption {
+	display: block;
+}
+
+/* Core sets labels in a form-table fieldset to inline-block, with a margin it marks !important. */
+.silvertrail-cards > .silvertrail-card {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-content: start;
+	align-items: center;
+	gap: 2px 8px;
+	box-sizing: border-box;
+	padding: 8px 8px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+	cursor: pointer;
+
+	&:hover {
+		border-color: #949494;
+	}
+
+	&:has(:checked) {
+		border-color: var(--wp-admin-theme-color);
+		box-shadow: inset 0 0 0 1px var(--wp-admin-theme-color);
+	}
+
+	&:has(:disabled) {
+		cursor: not-allowed;
+	}
+
+	&:has(:disabled:not(:checked)) {
+		border-color: #dcdcde;
+		opacity: 0.5;
+	}
+
+	&:has(:focus-visible) {
+		outline: 2px solid var(--wp-admin-theme-color);
+		outline-offset: 2px;
+	}
+
+	input {
+		margin: 0 0 0 4px;
+	}
+}
+
+.silvertrail-card__preview {
+	grid-column: 1 / -1;
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 2;
+	margin-bottom: 10px;
+	overflow: hidden;
+	border-radius: 4px;
+	outline: 1px solid rgb(0 0 0 / 0.1);
+	outline-offset: -1px;
+}
+
+.silvertrail-card__name {
+	font-weight: 600;
+}
+
+.silvertrail-card__hint {
+	grid-column: 2;
+	color: #757575;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.silvertrail-sketch__page {
+	fill: #f6f7f7;
+}
+
+.silvertrail-sketch__content {
+	fill: #dcdcde;
+}
+
+.silvertrail-sketch__banner {
+	fill: #fff;
+	stroke: #8c8f94;
+}
+
+.silvertrail-sketch__text {
+	fill: #a7aaad;
+}
+
+.silvertrail-sketch__button,
+.silvertrail-sketch__reopen {
+	fill: var(--wp-admin-theme-color);
+}
+
+/* The fallbacks repeat the default colours in silvertrail.css, for themes without theme.json. */
+.silvertrail-swatch {
+	--fallback-background: #ffffff;
+	--fallback-text: #1d2327;
+	--fallback-accent: #2f4858;
+	--fallback-on-accent: #ffffff;
+
+	display: grid;
+	align-content: center;
+	gap: 6px;
+	padding: 0 14px;
+	background: var(--silvertrail-background, var(--fallback-background));
+}
+
+.silvertrail-swatch--dark {
+	--fallback-background: #1d2226;
+	--fallback-text: #eef1f3;
+	--fallback-accent: #c3d0da;
+	--fallback-on-accent: #14191d;
+}
+
+.silvertrail-swatch__text {
+	height: 5px;
+	border-radius: 1px;
+	background: var(--silvertrail-text, var(--fallback-text));
+	opacity: 0.8;
+}
+
+.silvertrail-swatch__text--short {
+	width: 60%;
+	opacity: 0.5;
+}
+
+.silvertrail-swatch__buttons {
+	display: flex;
+	gap: 4px;
+	margin-top: 6px;
+
+	span {
+		flex: 1;
+		height: 12px;
+		border-radius: min(var(--silvertrail-radius, 2px), 6px);
+		background: var(--silvertrail-accent, var(--fallback-accent));
+	}
+}
+
+.silvertrail-swatch--palette {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+}
+
+.silvertrail-swatch__type {
+	color: var(--silvertrail-text, var(--fallback-text));
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.silvertrail-swatch__palette {
+	display: flex;
+
+	span {
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15), 0 0 0 2px var(--silvertrail-background, var(--fallback-background));
+	}
+
+	span + span {
+		margin-left: -4px;
+	}
+}
+
+.silvertrail-swatch__dot--text {
+	background: var(--silvertrail-text, var(--fallback-text));
+}
+
+.silvertrail-swatch__dot--accent {
+	background: var(--silvertrail-accent, var(--fallback-accent));
+}
+
+.silvertrail-swatch__dot--on-accent {
+	background: var(--silvertrail-on-accent, var(--fallback-on-accent));
+}
+
+.silvertrail-source {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	box-sizing: border-box;
+	max-width: 35rem;
+	padding: 10px 16px 10px 10px;
+	border-radius: 8px;
+	background: #f6f7f7;
+
+	p {
+		margin: 0;
+	}
+
+	p + p {
+		margin-top: 4px;
+	}
+}
+
+.silvertrail-source__preview {
+	flex: none;
+	width: 6rem;
+	aspect-ratio: 3 / 2;
+	gap: 8px;
+	padding: 0 8px;
+	border-radius: 4px;
+	outline: 1px solid rgb(0 0 0 / 0.1);
+	outline-offset: -1px;
+
+	.silvertrail-swatch__type {
+		font-size: 20px;
+	}
+
+	.silvertrail-swatch__palette span {
+		width: 12px;
+		height: 12px;
+	}
+}
+
+.silvertrail-source__layers {
+	color: #646970;
+}
+
+.silvertrail-steps {
+	display: grid;
+	gap: 14px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+	counter-reset: silvertrail-step;
+
+	> li {
+		position: relative;
+		margin: 0;
+		padding: 2px 0 0 36px;
+		counter-increment: silvertrail-step;
+
+		&::before {
+			content: counter(silvertrail-step);
+			position: absolute;
+			top: 0;
+			left: 0;
+			display: grid;
+			place-items: center;
+			width: 24px;
+			height: 24px;
+			border-radius: 50%;
+			background: #f0f0f1;
+			font-size: 12px;
+			font-weight: 600;
+		}
+	}
+}
+
+.silvertrail-steps > li:has(> .copy-to-clipboard-container) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px 16px;
+
+	&::before {
+		top: calc(50% - 12px);
+	}
+
+	.copy-to-clipboard-container {
+		margin: 0;
+	}
+}
+
+@media screen and (max-width: 600px) {
+	.silvertrail-steps > li:has(> .copy-to-clipboard-container) {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+
+		&::before {
+			top: 0;
+		}
+	}
+}
+
+.silvertrail-copy .dashicons {
+	width: 16px;
+	height: 16px;
+	margin-inline: -2px 4px;
+	font-size: 16px;
+	vertical-align: text-bottom;
+}
+
+/* Core's Site Health accordion, on <details> so it opens without JavaScript. */
+.silvertrail-accordion {
+	> summary {
+		box-sizing: border-box;
+		list-style: none;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+	}
+
+	&[open] .icon {
+		transform: translateY(-30%) rotate(-135deg);
+	}
+}
+
+.silvertrail-howto {
+	margin-top: 0;
+
+	li {
+		margin-bottom: 4px;
+	}
+}
+
+#contextual-help-wrap pre {
+	padding: 10px 12px;
+	overflow-x: auto;
+	background: #f0f0f1;
+
+	code {
+		display: block;
+		padding: 0;
+		background: none;
+	}
+}
+
+/* WordPress gives .button a display, which would override hidden. */
+#silvertrail-scan [hidden] {
+	display: none;
+}
+
+/* Lines up with the textarea in the form-table cell, as the Scan button does. */
+@media screen and (min-width: 783px) {
+	.silvertrail-scan-stage,
+	.silvertrail-scan-result {
+		margin-inline: 220px 10px;
+	}
+}
+
+#silvertrail-scan textarea {
+	width: 100%;
+}
+
+.silvertrail-scan-stage {
+	margin-bottom: 16px;
+	overflow: hidden;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	background: #fff;
+
+	progress {
+		display: block;
+		inline-size: 100%;
+		block-size: 6px;
+		appearance: none;
+		border: 0 solid;
+		overflow: clip;
+		background: #dcdcde;
+	}
+
+	progress::-webkit-progress-bar {
+		background: transparent;
+	}
+
+	progress::-webkit-progress-value {
+		background: var(--wp-admin-theme-color);
+		transition: inline-size 0.4s ease;
+	}
+
+	progress::-moz-progress-bar {
+		background: var(--wp-admin-theme-color);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.silvertrail-scan-stage progress::-webkit-progress-value {
+		transition: none;
+	}
+}
+
+.silvertrail-scan-stage__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	padding: 12px 16px;
+	background: #f6f7f7;
+
+	p {
+		margin: 0;
+	}
+
+	strong {
+		font-size: 14px;
+	}
+}
+
+.silvertrail-scan-stage__step {
+	flex: 1 1 18rem;
+}
+
+.silvertrail-scan-stage__note {
+	color: #646970;
+}
+
+.silvertrail-scan-stage__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px 16px;
+	padding: 8px 16px;
+	border-bottom: 1px solid #f0f0f1;
+	color: #646970;
+	font-size: 12px;
+
+	p {
+		margin: 0;
+	}
+}
+
+.silvertrail-scan-stage__where {
+	display: flex;
+	gap: 12px;
+	min-width: 0;
+}
+
+.silvertrail-scan-stage__address {
+	overflow: hidden;
+	color: #1d2327;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.silvertrail-scan-stage__readonly {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 10px 2px 8px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #50575e;
+
+	.dashicons {
+		width: 16px;
+		height: 16px;
+		font-size: 16px;
+	}
+}
+
+/* The frame keeps a desktop viewport and is scaled down to the width of the stage. */
+.silvertrail-scan-stage__view {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	cursor: not-allowed;
+
+	iframe {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 1280px;
+		height: 800px;
+		border: 0;
+		scale: var(--silvertrail-scan-scale, 0.25);
+		transform-origin: 0 0;
+		pointer-events: none;
+	}
+}
+
+.silvertrail-scan-result {
+	> h3 {
+		margin: 28px 0 10px;
+		font-size: 14px;
+	}
+}
+
+.silvertrail-verdict {
+	--silvertrail-tone: #00a32a;
+	--silvertrail-tone-strong: #008a20;
+
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 16px;
+	align-items: start;
+	margin: 0 0 8px;
+	padding: 16px;
+	border: 1px solid color-mix(in srgb, var(--silvertrail-tone) 40%, #fff);
+	border-radius: 8px;
+	background: color-mix(in srgb, var(--silvertrail-tone) 7%, #fff);
+
+	h3 {
+		margin: 8px 0 4px;
+		font-size: 16px;
+	}
+
+	p {
+		max-width: 48rem;
+		margin: 0;
+		font-size: 14px;
+	}
+}
+
+.silvertrail-verdict--warn {
+	--silvertrail-tone: #dba617;
+	--silvertrail-tone-strong: #996800;
+}
+
+.silvertrail-verdict--bad {
+	--silvertrail-tone: #d63638;
+	--silvertrail-tone-strong: #d63638;
+}
+
+.silvertrail-verdict__icon.dashicons {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--silvertrail-tone-strong);
+	color: #fff;
+	font-size: 24px;
+}
+
+.silvertrail-verdict__facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 32px;
+	margin: 14px 0 0;
+
+	div {
+		display: flex;
+		flex-direction: column-reverse;
+	}
+
+	dt {
+		color: #646970;
+	}
+
+	dd {
+		margin: 0;
+		font-size: 20px;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+}
+
+.silvertrail-findings {
+	--silvertrail-dot: #8c8f94;
+
+	margin: 0;
+	padding: 0;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	list-style: none;
+
+	> li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 16px;
+		margin: 0;
+		padding: 12px 16px;
+	}
+
+	> li + li {
+		border-top: 1px solid #f0f0f1;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	p + p {
+		margin-top: 2px;
+		color: #50575e;
+	}
+}
+
+.silvertrail-findings--bad {
+	--silvertrail-dot: #d63638;
+}
+
+.silvertrail-findings__text {
+	flex: 1 1 24rem;
+}
+
+.silvertrail-findings__name::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 8px;
+	border-radius: 50%;
+	background: var(--silvertrail-dot);
+	vertical-align: 1px;
+}
+
+.silvertrail-scan-table {
+	overflow-x: auto;
+	max-inline-size: 100%;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+
+	&:focus-visible {
+		outline: 2px solid var(--wp-admin-theme-color);
+		outline-offset: 2px;
+	}
+
+	table {
+		width: 100%;
+		min-width: 40rem;
+		border-collapse: collapse;
+	}
+
+	th,
+	td {
+		padding: 12px 16px;
+		text-align: start;
+		vertical-align: top;
+	}
+
+	thead th {
+		padding-block: 10px;
+		border-bottom: 1px solid #dcdcde;
+		background: #f6f7f7;
+		color: #50575e;
+		font-size: 11px;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	tbody tr + tr > * {
+		border-top: 1px solid #f0f0f1;
+	}
+
+	tbody th {
+		font-weight: 600;
+	}
+}
+
+.silvertrail-scan-table__source {
+	color: #646970;
+}
+
+.silvertrail-state {
+	--silvertrail-dot: #8c8f94;
+
+	position: relative;
+	display: block;
+	padding-inline-start: 16px;
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: calc(0.5lh - 4px);
+		inset-inline-start: 0;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--silvertrail-dot);
+	}
+}
+
+.silvertrail-state--ok {
+	--silvertrail-dot: #00a32a;
+}
+
+.silvertrail-state--warn {
+	--silvertrail-dot: #dba617;
+
+	font-weight: 600;
+}
+
+.silvertrail-state--bad {
+	--silvertrail-dot: #d63638;
+
+	font-weight: 600;
+}
+
+.silvertrail-state--muted {
+	color: #646970;
+
+	&::before {
+		background: none;
+		box-shadow: inset 0 0 0 1px #a7aaad;
+	}
+}
+
+.silvertrail-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		margin: 0;
+	}
+
+	code {
+		display: inline-block;
+		padding: 3px 8px;
+		border-radius: 4px;
+	}
+}
+
+.silvertrail-scan-license {
+	margin: 24px 0 4px;
+	color: #646970;
+}
+
+.silvertrail-spinner {
+	float: none;
+	margin-top: 0;
+}
