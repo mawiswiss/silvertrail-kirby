@@ -56,11 +56,11 @@ The rules, the presets, the groups, the JavaScript API, the events, the cookie, 
 | The admin | Settings › Silvertrail | the Panel's Privacy tab | none, the config holds every decision |
 | The banner and the placeholders | printed by the plugin | added after each page renders | in the page's markup |
 | Scripts held back | marked scripts and enqueued handles | marked scripts and scripts from a service's hosts | marked scripts |
-| The shell | `wp silvertrail` | `kirby silvertrail:` with Kirby CLI | `npx silvertrail` |
+| The shell | `wp silvertrail` | `kirby silvertrail:` with Kirby CLI | `npx @mawiswiss/silvertrail` |
 | Hooks | actions and filters | [Kirby hooks](api.md#hooks), such as `silvertrail.config` | the browser's events |
 | Asking again | a revision that rises when the services change | the same | a hash of the services, and `revision` by hand |
 | Consent records | a database table | a JSON file under `data_root` | a URL of your own in `record` |
-| The Leak check | in the admin | `/silvertrail/leak-check` for Panel users | `npx silvertrail check --browser` |
+| The Leak check | in the admin | `/silvertrail/leak-check` for Panel users | `npx @mawiswiss/silvertrail check --browser` |
 | Abilities over MCP, Write with AI and the WP Consent API | yes | no | no |
 
 ## How it works
