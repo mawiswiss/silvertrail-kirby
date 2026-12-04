@@ -2,9 +2,9 @@
 
 This copy of Silvertrail's docs holds only what applies to Kirby. The other platforms have their own, listed in https://silvertrail.marcwieland.name/llms.txt.
 
-Silvertrail is a consent framework for the web. It is the one place where a site handles everything it loads from other servers: it knows each service, holds it back until the visitor agrees and passes the choice on to Google, to other code on the site and to the site's own scripts. For now a cookie banner asks visitors, and it steps aside wherever the browser or an agent answers instead. It runs on WordPress, on Kirby and on any HTML page, with the same rules, script and banner. This is the complete reference for developers and their agents. The same pages are in the WordPress plugin's folder under `docs/` and on https://silvertrail.marcwieland.name/docs/, where https://silvertrail.marcwieland.name/llms.txt lists them as Markdown for agents.
+Silvertrail holds back everything a site loads from other servers until the visitor agrees, and passes the choice on to Google and to the site's own code. It runs on any HTML page, on WordPress and on Kirby, with the same rules, script and banner.
 
-Where the platforms differ, these pages say so, and WordPress is the reference, so every name of a setting, service, group or text is the one WordPress uses. The website shows the platform you pick. For agents, each platform has a Markdown copy with only its parts, which https://silvertrail.marcwieland.name/llms.txt lists, and the Kirby plugin ships its copy in its `docs/` folder. In the shared pages, which the WordPress plugin ships in its `docs/` folder, code is labelled with its platform, as in `php Kirby`, and text for some platforms only sits between a `::: Kirby` line and a `:::` line.
+These pages are the complete reference for developers and their agents, and WordPress's names are the names on every platform. The website shows the platform you pick, and https://silvertrail.marcwieland.name/llms.txt lists a Markdown copy for each. In the pages themselves, code is labelled with its platform, as in `php Kirby`, and text for some platforms sits between a `::: Kirby` line and a `:::` line.
 
 ## Install
 
@@ -12,7 +12,7 @@ Where the platforms differ, these pages say so, and WordPress is the reference, 
 composer require mawiswiss/silvertrail-kirby
 ```
 
-`silvertrail-kirby.zip` from a release on [GitHub](https://github.com/mawiswiss/silvertrail/releases) also unpacks to `site/plugins`, and `https://github.com/mawiswiss/silvertrail-kirby.git` goes there as a Git submodule.
+The plugin's page is in [Kirby's plugin directory](https://plugins.getkirby.com/mawiswiss/silvertrail). `silvertrail-kirby.zip` from a release on [GitHub](https://github.com/mawiswiss/silvertrail/releases) also unpacks to `site/plugins`, and `https://github.com/mawiswiss/silvertrail-kirby.git` goes there as a Git submodule.
 
 From then on, YouTube, Vimeo and Google Maps embeds wait behind a placeholder. Silvertrail adds the banner, the script and the stylesheet to every page with an `<html>` or `<body>` tag after its template renders, so the templates need no change. A fragment without them, such as a partial that a script loads, only has its scripts and embeds held back. Empty Kirby's page cache after each update of Silvertrail, because a cached page still links to the old script, which Kirby no longer serves.
 
@@ -60,7 +60,7 @@ The rules, the presets, the groups, the JavaScript API, the events, the cookie, 
 | Hooks | actions and filters | [Kirby hooks](api.md#hooks), such as `silvertrail.config` | the browser's events |
 | Asking again | a revision that rises when the services change | the same | a hash of the services, and `revision` by hand |
 | Consent records | a database table | a JSON file under `data_root` | a URL of your own in `record` |
-| The Leak check | in the admin | `/silvertrail/leak-check` for Panel users | `npx @mawiswiss/silvertrail check --browser` |
+| The Leak check | in the admin | `/silvertrail/leak-check` for Panel users | `npx @mawiswiss/silvertrail validate --browser` |
 | Abilities over MCP, Write with AI and the WP Consent API | yes | no | no |
 
 ## How it works
@@ -110,6 +110,7 @@ Silvertrail does not implement the IAB Transparency and Consent Framework, so an
 - [Leak check](leak-check.md): what a page loads before and after consent, and the same check in CI.
 - [Shell](cli.md): every command on the shell.
 - [Agents](agents.md): setting up and checking a site with an agent, and the WebMCP tools.
+- [Cookie consent on a landing page](landing-pages.md): a new landing page with a map, a video or analytics, set up by hand or with an agent.
 - [Recipes](recipes.md): use cases Silvertrail does not ship, solved with the site's own code, such as regions and opt-out.
 - [Privacy and imprint pages](privacy-pages.md): which pages a site needs, what goes on them and how Silvertrail links them.
 - [Core and platforms](platforms.md): how one core and a small adapter per platform fit together, and their licences.

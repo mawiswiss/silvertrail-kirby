@@ -12,11 +12,19 @@ The last two sections of this file are briefs written for WordPress. On this pla
 
 A coding agent with a shell sets Silvertrail up in the site config, reads `site/plugins/silvertrail/docs/README.md` and the pages it links for every hook and key, and runs `kirby silvertrail:validate` until it reports no problem. That folder holds the Kirby copy of these pages, for the version the site runs.
 
-Coding agents that read skills can also install the Silvertrail skill, which covers WordPress and HTML pages and holds the markup for the latter:
+Coding agents that read skills can also install the Silvertrail skill, which covers WordPress, Kirby and HTML pages and holds the markup for the latter:
 
 ```sh
 npx skills add mawiswiss/silvertrail
 ```
+
+In Claude Code, the skill comes as a plugin:
+
+```text
+/plugin install silvertrail --marketplace mawiswiss/silvertrail
+```
+
+With the skill installed, an agent sets Silvertrail up whenever it builds a page that loads an outside service, such as Google Analytics, a map or a video, even when the request does not name Silvertrail. A site owner who does not write code only describes the site they want. The agent asks them which services the page uses and who runs the site, and does every technical step itself. For HTML pages, it installs Silvertrail as [Install](README.md#install) describes.
 
 ### Check a site
 
